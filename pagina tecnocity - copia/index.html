@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TECNOCITY S.A. — Tienda</title>
+
+<!-- Fuente -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#f6f8fb;
+    --card:#ffffff;
+    --accent:#0f62fe;       /* azul principal */
+    --accent-2:#00c6ff;    /* cyan */
+    --muted:#6b7280;
+    --success:#16a34a;
+    --danger:#ef4444;
+    --glass: rgba(255,255,255,0.6);
+    --shadow: 0 10px 30px rgba(16,24,40,0.08);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(180deg, #f6f8fb 0%, #eef3fb 100%);
+    color:#0b2540;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* TOPBAR */
+  .topbar{
+    background:#07142a;
+    color:#fff;
+    padding:8px 20px;
+    font-size:14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+  }
+  .topbar a{color:#cfe6ff;text-decoration:none;margin-left:12px}
+  .topbar .small{opacity:0.85;font-size:13px}
+
+  /* HEADER */
+  header{
+    padding:28px 20px;
+    background:linear-gradient(120deg,var(--accent),var(--accent-2));
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+  }
+  .wrap{max-width:1200px;margin:0 auto}
+  .brand{
+    display:flex;
+    gap:14px;
+    align-items:center;
+  }
+  /* logo creado con CSS */
+  .logo{
+    width:64px;height:64px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#ffffff33,#ffffff11);
+    box-shadow:0 6px 18px rgba(0,0,0,0.12);
+    border:1px solid rgba(255,255,255,0.06);
+    position:relative;
+  }
+  .logo .mark{
+    width:44px;height:44px;border-radius:8px;
+    background:linear-gradient(135deg,#001f6b,#00c6ff);
+    display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;letter-spacing:1px;
+    box-shadow: 0 6px 16px rgba(12,52,120,0.25);
+  }
+  h1{font-size:26px;margin:0}
+  p.lead{margin:6px 0 0;opacity:0.95}
+
+  /* HEADER - acciones */
+  .header-row{display:flex;gap:16px;align-items:center;margin-top:18px;flex-wrap:wrap}
+  .search{
+    flex:1;display:flex;align-items:center;background:rgba(255,255,255,0.12);padding:8px;border-radius:12px;
+    backdrop-filter: blur(6px);
+  }
+  .search input{border:0;background:transparent;color:#fff;padding:10px;font-size:16px;flex:1;outline:none}
+  .icon-btn{background:rgba(255,255,255,0.12);border:0;padding:10px;border-radius:10px;color:#fff;cursor:pointer;font-weight:600}
+  .cart{position:relative}
+  .cart .count{position:absolute;right:6px;top:6px;background:#ff6b6b;color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px}
+
+  /* HERO + CAROUSEL */
+  .hero{
+    display:grid;
+    grid-template-columns:1fr 420px;
+    gap:20px;
+    align-items:stretch;
+    margin-top:22px;
+  }
+
+  /* promocion lateral (call to action) */
+  .promo-card{
+    background:rgba(255,255,255,0.12);
+    border-radius:12px;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;
+    box-shadow:var(--shadow);
+    backdrop-filter: blur(6px);
+  }
+  .promo-card h3{margin:0 0 6px;font-size:18px}
+  .promo-card p{opacity:0.95;margin-bottom:12px}
+
+  /* Big carousel (slides) */
+  .big-carousel{border-radius:16px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+  .slides{display:flex;transition:transform .8s cubic-bezier(.2,.9,.2,1);width:400%}
+  .slide{min-width:100%;height:360px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:30px}
+  .slide .overlay{background:linear-gradient(180deg,#00000000,#00000066);padding:14px;border-radius:10px;color:#fff}
+  .carousel-nav{position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;pointer-events:none}
+  .carousel-nav button{pointer-events:all;background:rgba(0,0,0,0.35);border:0;color:#fff;padding:10px;border-radius:10px;cursor:pointer}
+
+  /* SECTION products grid */
+  section.products{margin-top:26px;padding:26px;border-radius:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .prod{
+    background:var(--card);padding:12px;border-radius:12px;box-shadow:0 10px 30px rgba(12,24,64,0.06);
+    display:flex;flex-direction:column;gap:10px;transition:transform .25s, box-shadow .25s;
+  }
+  .prod:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(12,24,64,0.12)}
+  .prod img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+  .prod h4{margin:4px 0 0;font-size:16px;color:var(--accent)}
+  .price{font-weight:700;color:#0b2540}
+  .prod .actions{display:flex;gap:8px;margin-top:auto}
+  .btn{background:var(--accent);color:#fff;padding:9px 12px;border-radius:10px;border:0;cursor:pointer;display:inline-block;text-decoration:none}
+  .btn.secondary{background:#e6eefc;color:var(--accent);border:1px solid #d6e9ff}
+
+  /* product slider (autoplay small cards) */
+  .slider-wrap{overflow:hidden;border-radius:12px}
+  .slider{display:flex;gap:12px;transition:transform .6s ease}
+
+  /* testimonials */
+  .testimonials{margin-top:26px;padding:26px;border-radius:12px;background:linear-gradient(90deg,#f5fbff,#eef7ff)}
+  .testimonials .tlist{display:flex;overflow:hidden}
+  .testi{min-width:100%;padding:10px}
+
+  /* sticky cart */
+  .cart-panel{
+    position:fixed;right:18px;bottom:18px;background:var(--card);width:320px;border-radius:12px;box-shadow:0 18px 40px rgba(6,20,50,0.18);
+    overflow:hidden;transform:translateY(20px);transition:transform .35s;display:flex;flex-direction:column;
+  }
+  .cart-panel.hidden{transform:translateY(110%)}
+  .cart-header{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center}
+  .cart-body{padding:12px;max-height:260px;overflow:auto}
+  .cart-item{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+  .cart-item img{width:56px;height:44px;object-fit:cover;border-radius:6px}
+  .cart-footer{padding:12px;border-top:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center}
+
+  /* banners */
+  .banners{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .banner{background:linear-gradient(90deg,#fff,#f1f8ff);padding:18px;border-radius:12px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+
+  footer{padding:30px 20px;background:#07142a;color:#cfe6ff;margin-top:40px}
+  footer .wrap{display:flex;gap:20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+  footer a{color:#cfe6ff;text-decoration:none}
+
+  /* responsive */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr}
+    .big-carousel .slide{height:240px}
+    .cart-panel{right:8px;left:8px;width:calc(100% - 16px)}
+    .banners{grid-template-columns:1fr}
+  }
+
+  /* small helpers */
+  .muted{color:var(--muted)}
+  .center{text-align:center}
+</style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="left small">Envíos a todo CABA | Soporte 11-4000-0000</div>
+    <div class="right">
+      <a href="#" id="loginBtn">Iniciar sesión</a>
+      <a href="#" id="helpBtn">Ayuda</a>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo" aria-hidden>
+          <div class="mark">TCT</div>
+        </div>
+        <div>
+          <h1>TECNOCITY S.A.</h1>
+          <p class="lead">Electrodomésticos y servicio técnico — confianza y velocidad desde Buenos Aires</p>
+        </div>
+      </div>
+
+      <div class="header-row">
+        <div class="search" role="search">
+          <input id="searchInput" placeholder="Buscar producto, marca o categoría (ej: 'heladera')" />
+          <button class="icon-btn" id="searchBtn">Buscar</button>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="icon-btn" id="wishlistBtn" title="Lista de deseos">❤</button>
+          <div class="cart">
+            <button class="icon-btn" id="openCartBtn">🛒</button>
+            <div class="count" id="cartCount">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <div class="hero">
+        <!-- carousel large -->
+        <div>
+          <div class="big-carousel" id="bigCarousel">
+            <div class="slides" id="slides">
+              <!-- slides se generan por JS -->
+            </div>
+            <div class="carousel-nav">
+              <button id="prevSlide">◀</button>
+              <button id="nextSlide">▶</button>
+            </div>
+          </div>
+
+          <!-- banners debajo del carousel -->
+          <div class="banners">
+            <div class="banner">
+              <div style="flex:1">
+                <strong>Oferta del día</strong>
+                <p class="muted">20% OFF en microondas seleccionados</p>
+              </div>
+              <div style="font-weight:700;color:var(--accent)">Hasta agotar stock</div>
+            </div>
+            <div class="banner">
+              <div style="flex:1">
+                <strong>Instalación gratuita</strong>
+                <p class="muted">En aires acondicionados comprados hoy</p>
+              </div>
+              <div style="font-weight:700;color:var(--accent)">*Condiciones aplican</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- promo lateral -->
+        <aside class="promo-card">
+          <div>
+            <div class="promo"><div class="bubble">Promo</div><div style="margin-left:8px;font-weight:700">Financiá hasta 12 cuotas</div></div>
+            <h3>Servicio técnico oficial</h3>
+            <p class="muted">Reparaciones y mantenimientos con repuestos originales y garantía.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <a class="btn" href="administracion.html">Sobre la empresa</a>
+            <a class="btn secondary" href="gestion.html">Nuestros procesos</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="wrap">
+    <!-- Products section -->
+    <section class="products">
+      <h2>Productos destacados</h2>
+      <div class="grid" id="productGrid">
+        <!-- tarjetas generadas por JS -->
+      </div>
+
+      <!-- pequeño slider de productos (autoplay horizontal) -->
+      <div style="margin-top:18px">
+        <h3 class="muted">También te puede interesar</h3>
+        <div class="slider-wrap" style="margin-top:12px">
+          <div class="slider" id="miniSlider">
+            <!-- se llena por JS -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- testimonials -->
+    <section class="testimonials">
+      <h2>Qué dice la gente</h2>
+      <div class="tlist" id="testiList">
+        <!-- testimonios generados por JS -->
+      </div>
+    </section>
+
+    <!-- CTA envío y soporte -->
+    <section style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px">
+      <div style="background:linear-gradient(90deg,#fff,#f3fbff);padding:18px;border-radius:12px">
+        <h3>Envíos a todo CABA</h3>
+        <p class="muted">Despacho en 24-48 horas. Seguimiento en tiempo real.</p>
+      </div>
+      <div style="background:linear-gradient(90deg,#fff,#f3fbff);padding:18px;border-radius:12px">
+        <h3>Soporte técnico</h3>
+        <p class="muted">Contacto directo: 11-4000-0000 • Lunes a Sábado 9–19</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- sticky cart -->
+  <div class="cart-panel hidden" id="cartPanel" aria-hidden>
+    <div class="cart-header">
+      <div>Carrito</div>
+      <button id="closeCart" style="background:transparent;border:0;color:#fff;cursor:pointer">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <p class="muted center" id="emptyMsg">Tu carrito está vacío</p>
+    </div>
+    <div class="cart-footer">
+      <div>
+        <div class="muted">Total</div>
+        <div id="cartTotal" style="font-weight:700">ARS $0</div>
+      </div>
+      <button class="btn" id="checkoutBtn">Finalizar compra</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <h3 style="color:#fff">TECNOCITY S.A.</h3>
+        <p class="muted">Av. Falsa 123, CABA • Soporte: 11-4000-0000</p>
+      </div>
+      <div>
+        <strong style="color:#fff">Enlaces</strong>
+        <div style="margin-top:8px">
+          <a href="administracion.html">Procesos de Administración</a><br>
+          <a href="gestion.html">Procesos de Gestión</a><br>
+          <a href="principios.html">Principios</a>
+        </div>
+      </div>
+      <div>
+        <strong style="color:#fff">Síguenos</strong>
+        <div style="margin-top:8px" class="muted">Instagram • Facebook • Twitter</div>
+      </div>
+    </div>
+  </footer>
+
+<!-- SCRIPTS: datos y comportamiento -->
+<script>
+/* =========================
+   PRODUCT DATA - REEMPLAZÁ AQUÍ
+   Poné tus URLs directas de imagen (jpg/png) si las tenés.
+   Campos: id, name, price (ARS), img (url), short (texto breve)
+   ========================= */
+const productData = [
+  {id:1, name:"Heladera Samsung Twin Cooling 382 L", price:720000, img:"https://picsum.photos/seed/heladera/900/600", short:"Eficiencia Inverter, diseño acero."},
+  {id:2, name:"Lavarropas Enova 6 kg - Carga frontal", price:385000, img:"https://picsum.photos/seed/lavarropas/900/600", short:"6 kg, centrifugado potente."},
+  {id:3, name:"Smart TV TCL 50\" 4K QLED", price:590000, img:"https://picsum.photos/seed/tv/900/600", short:"4K, Android TV, HDR+"},
+  {id:4, name:"Microondas Samsung 28 L", price:165000, img:"https://picsum.photos/seed/micro/900/600", short:"Funciones rápidas y grill."},
+  {id:5, name:"Aire acondicionado Split 3000F", price:420000, img:"https://picsum.photos/seed/aire/900/600", short:"Frío/calor, ahorro energético."},
+  {id:6, name:"Aspiradora Electrolux Vertical", price:148000, img:"https://picsum.photos/seed/aspiradora/900/600", short:"Sin bolsa, potente succión."},
+  {id:7, name:"Notebook HP 15\" - Ryzen 5, 8GB, 256GB SSD", price:315000, img:"https://picsum.photos/seed/notebook/900/600", short:"Ideal estudio y oficina."},
+  {id:8, name:"Cafetera eléctrica Smart-Tek", price:42000, img:"https://picsum.photos/seed/cafetera/900/600", short:"Capacidad 1.5L, filtro permanente."}
+];
+
+/* =========================
+   TESTIMONIOS (puedes cambiar o agregar)
+   ========================= */
+const testimonials = [
+  {text:"Excelente atención y envío súper rápido. Recomendados.", author:"Laura G."},
+  {text:"Compré un aire y la instalación fue profesional. 5 estrellas.", author:"Martín P."},
+  {text:"Buen servicio técnico, me arreglaron la heladera en 48h.", author:"Andrea R."}
+];
+
+/* =========================
+   Código para render dinámico y funcionalidades muy simples
+   ========================= */
+
+const slidesEl = document.getElementById('slides');
+const productGrid = document.getElementById('productGrid');
+const miniSlider = document.getElementById('miniSlider');
+const testiList = document.getElementById('testiList');
+const cartPanel = document.getElementById('cartPanel');
+const cartBody = document.getElementById('cartBody');
+const cartCount = document.getElementById('cartCount');
+const cartTotalEl = document.getElementById('cartTotal');
+const emptyMsg = document.getElementById('emptyMsg');
+
+let cart = {}; // {id: qty}
+let slideIndex = 0;
+let slideInterval;
+
+/* --- render slides (carousel grande) --- */
+function renderSlides(){
+  slidesEl.innerHTML = '';
+  productData.slice(0,4).forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className='slide';
+    div.style.backgroundImage = `linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.35)), url('${p.img}')`;
+    div.innerHTML = `<div class="overlay"><strong style="font-size:18px">${p.name}</strong><div style="margin-top:6px">${p.short} • ARS $${p.price.toLocaleString()}</div></div>`;
+    slidesEl.appendChild(div);
+  });
+}
+renderSlides();
+
+/* autoplay slides */
+function goToSlide(n){
+  const slides = slidesEl.children;
+  if(!slides.length) return;
+  slideIndex = (n + slides.length) % slides.length;
+  slidesEl.style.transform = `translateX(-${slideIndex*100}%)`;
+}
+function startSlides(){
+  slideInterval = setInterval(()=> goToSlide(slideIndex+1), 4500);
+}
+function stopSlides(){ clearInterval(slideInterval) }
+startSlides();
+
+/* controls */
+document.getElementById('prevSlide').addEventListener('click', ()=>{
+  stopSlides(); goToSlide(slideIndex-1); startSlides();
+});
+document.getElementById('nextSlide').addEventListener('click', ()=>{
+  stopSlides(); goToSlide(slideIndex+1); startSlides();
+});
+
+/* --- render product grid --- */
+function renderProducts(){
+  productGrid.innerHTML = '';
+  productData.forEach(p=>{
+    const card = document.createElement('div');
+    card.className='prod';
+    card.innerHTML = `
+      <img src="${p.img}" alt="${p.name}">
+      <h4>${p.name}</h4>
+      <div class="muted">${p.short}</div>
+      <div class="price">ARS $${p.price.toLocaleString()}</div>
+      <div class="actions">
+        <button class="btn" data-id="${p.id}" onclick="addToCart(${p.id})">Agregar al carrito</button>
+        <button class="btn secondary" onclick="openDetail(${p.id})">Ver</button>
+      </div>
+    `;
+    productGrid.appendChild(card);
+  });
+}
+renderProducts();
+
+/* mini slider */
+function renderMiniSlider(){
+  miniSlider.innerHTML='';
+  productData.forEach(p=>{
+    const d = document.createElement('div');
+    d.className='prod'; d.style.minWidth='220px'; d.style.flex='0 0 auto';
+    d.innerHTML = `<img src="${p.img}" alt="${p.name}"><h4>${p.name}</h4><div class="price">ARS $${p.price.toLocaleString()}</div>`;
+    miniSlider.appendChild(d);
+  });
+}
+renderMiniSlider();
+
+/* scroll automático en mini slider */
+let msPos=0;
+setInterval(()=>{
+  msPos += 220;
+  if(msPos > (productData.length*220)) msPos = 0;
+  miniSlider.style.transform = `translateX(-${msPos}px)`;
+}, 2500);
+
+/* testimonials render y slider simple */
+function renderTestimonials(){
+  testiList.innerHTML='';
+  testimonials.forEach((t, idx)=>{
+    const div = document.createElement('div');
+    div.className='testi';
+    div.innerHTML = `<blockquote style="font-size:1.05rem">“${t.text}”</blockquote><div style="margin-top:8px;font-weight:700">${t.author}</div>`;
+    testiList.appendChild(div);
+  });
+}
+renderTestimonials();
+
+/* testimonial animation: cambiar opacidad por tiempos */
+let testIndex=0;
+setInterval(()=>{
+  const items = document.querySelectorAll('.testi');
+  if(!items.length) return;
+  items.forEach((it,i)=> it.style.display = i===testIndex ? 'block' : 'none');
+  testIndex = (testIndex+1) % testimonials.length;
+}, 4200);
+
+/* =========== CART ========= */
+function addToCart(id){
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartUI();
+  showCart();
+}
+function removeFromCart(id){
+  delete cart[id];
+  updateCartUI();
+}
+function updateCartUI(){
+  const keys = Object.keys(cart);
+  const count = keys.reduce((s,k)=> s+cart[k],0);
+  cartCount.textContent = count;
+  // render items
+  cartBody.innerHTML = '';
+  if(!keys.length){
+    emptyMsg.style.display = 'block';
+    cartTotalEl.textContent = 'ARS $0';
+    return;
+  }
+  emptyMsg.style.display = 'none';
+  let total = 0;
+  keys.forEach(k=>{
+    const item = productData.find(p=>p.id==k);
+    const qty = cart[k];
+    total += item.price * qty;
+    const div = document.createElement('div');
+    div.className='cart-item';
+    div.innerHTML = `<img src="${item.img}"><div style="flex:1"><div style="font-weight:700">${item.name}</div><div class="muted">x${qty} • ARS $${(item.price*qty).toLocaleString()}</div></div><button style="background:transparent;border:0;color:var(--danger);cursor:pointer" onclick="removeFromCart(${k})">Eliminar</button>`;
+    cartBody.appendChild(div);
+  });
+  cartTotalEl.textContent = 'ARS $' + total.toLocaleString();
+}
+
+/* show/hide cart */
+function showCart(){ cartPanel.classList.remove('hidden'); }
+function hideCart(){ cartPanel.classList.add('hidden'); }
+document.getElementById('openCartBtn').addEventListener('click', ()=> showCart());
+document.getElementById('closeCart').addEventListener('click', ()=> hideCart());
+
+/* checkout (simulado) */
+document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+  if(Object.keys(cart).length===0){ alert('El carrito está vacío'); return; }
+  alert('Compra simulada: gracias por elegir TECNOCITY. (Esto es una demo local.)');
+  cart = {}; updateCartUI(); hideCart();
+});
+
+/* search basic */
+document.getElementById('searchBtn').addEventListener('click', ()=>{
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if(!q){ alert('Escribí algo para buscar'); return; }
+  // simple filter: show only products matching
+  const filtered = productData.filter(p => (p.name + ' ' + p.short).toLowerCase().includes(q));
+  if(!filtered.length){ alert('No se encontraron productos'); return; }
+  // scroll to products and highlight
+  window.scrollTo({top: document.querySelector('.products').offsetTop - 30, behavior:'smooth'});
+  // temporarily show only filtered
+  productGrid.innerHTML = '';
+  filtered.forEach(p=>{
+    const card = document.createElement('div');
+    card.className='prod';
+    card.innerHTML = `<img src="${p.img}" alt="${p.name}"><h4>${p.name}</h4><div class="muted">${p.short}</div><div class="price">ARS $${p.price.toLocaleString()}</div><div class="actions"><button class="btn" onclick="addToCart(${p.id})">Agregar al carrito</button><button class="btn secondary" onclick="openDetail(${p.id})">Ver</button></div>`;
+    productGrid.appendChild(card);
+  });
+});
+
+/* reset search on empty input on Enter */
+document.getElementById('searchInput').addEventListener('keyup', (e)=>{
+  if(e.key === 'Enter'){ document.getElementById('searchBtn').click(); }
+});
+
+/* product detail modal (simple) */
+function openDetail(id){
+  const p = productData.find(x=>x.id===id);
+  if(!p) return;
+  const modal = document.createElement('div');
+  modal.style.position='fixed';modal.style.inset=0;modal.style.display='flex';modal.style.alignItems='center';modal.style.justifyContent='center';modal.style.background='rgba(2,6,23,0.6)';modal.style.zIndex=9999;
+  modal.innerHTML = `<div style="background:white;padding:18px;border-radius:12px;max-width:720px;width:92%;box-shadow:0 20px 40px rgba(2,6,23,0.4)"><div style="display:flex;gap:18px;align-items:flex-start"><img src="${p.img}" style="width:320px;height:220px;object-fit:cover;border-radius:8px"><div style="flex:1"><h3>${p.name}</h3><p class="muted">${p.short}</p><div style="font-weight:700;margin-top:12px">ARS $${p.price.toLocaleString()}</div><div style="margin-top:16px;display:flex;gap:8px"><button class="btn" onclick="addToCart(${p.id}); document.body.removeChild(this.closest('div').parentNode)">Agregar al carrito</button><button class="btn secondary" onclick="document.body.removeChild(this.closest('div').parentNode)">Cerrar</button></div></div></div></div>`;
+  document.body.appendChild(modal);
+}
+
+/* init cart UI */
+updateCartUI();
+
+/* initial small tweak: hide cart after 3s if empty */
+setTimeout(()=>{ if(Object.keys(cart).length===0) hideCart(); }, 1200);
+
+/* Accessibility small: close cart with Esc */
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') hideCart(); });
+
+/* render slides again when window resizes to keep layout */
+window.addEventListener('resize', ()=> goToSlide(slideIndex));
+</script>
+
+</body>
+</html>
